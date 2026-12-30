@@ -27,7 +27,7 @@ The objective is not simply to learn networking commands, but to understand how 
 
 | No. | Topic | Status |
 |---|---|---|
-| 01 | Introduction to Computer Networking | In Progress |
+| 01 | Introduction to Computer Networking | Complete |
 | 02 | OSI and TCP/IP Models | Not Started |
 | 03 | IP Addressing and Subnetting | Not Started |
 | 04 | Network Protocols | Not Started |
@@ -39,7 +39,7 @@ The following practical investigations are planned using my Ubuntu environment.
 
 | No. | Experiment | Status |
 |---|---|---|
-| 01 | Network Interface Investigation | In Progress |
+| 01 | Network Interface Investigation | Complete |
 | 02 | IP Address Investigation | Not Started |
 | 03 | Network Connectivity Testing | Not Started |
 | 04 | DNS Investigation | Not Started |
