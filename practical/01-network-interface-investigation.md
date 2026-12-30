@@ -983,6 +983,15 @@ ip addr
 
 # Display a brief summary of interfaces and IP addresses
 ip -br addr
+
+# Display the system hostname
+hostname
+
+# Show NetworkManager devices and connection state
+nmcli device status
+
+# List NetworkManager connection profiles
+nmcli connection show
 ```
 
 ## 11. Evidence

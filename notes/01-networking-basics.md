@@ -88,7 +88,7 @@ We will study these topics in more detail in later sections.
 
 Networks can be classified according to their geographical coverage and purpose.
 
-The most common network types are LAN, WAN, and WLAN.
+The most common network types are LAN, WAN, WLAN, and MAN.
 
 ### 2.1 LAN – Local Area Network
 
@@ -162,21 +162,46 @@ Characteristics:
 
 When a laptop connects to university Wi-Fi, it becomes part of the university's WLAN.
 
-### 2.4 Comparison of LAN, WAN, and WLAN
+### 2.4 MAN – Metropolitan Area Network
 
-| Feature | LAN | WAN | WLAN |
-|---|---|---|---|
-| Full form | Local Area Network | Wide Area Network | Wireless Local Area Network |
-| Coverage | Small geographical area | Large geographical area | Small wireless coverage area |
-| Connection | Commonly wired | Wired or wireless infrastructure | Wireless |
-| Example | Office network | Bank connecting branches | University Wi-Fi |
-| Main purpose | Local communication | Connecting separate networks | Wireless local connectivity |
+A Metropolitan Area Network (MAN) connects devices across a city or a large campus.
+
+It is larger than a LAN but smaller than a WAN.
+
+Examples:
+
+- A city-wide government network.
+- A university spanning multiple campuses in the same city.
+- A cable TV network serving a metropolitan area.
+
+Characteristics:
+
+- Covers a city or large campus area.
+- Often owned by a single organization or service provider.
+- May combine wired and wireless links.
+- Commonly uses high-speed fiber or leased lines between sites.
+
+**Example:**
+
+A bank with several branches across Colombo may use a MAN to connect those sites within the city, while a WAN links Colombo to branches in other cities.
+
+### 2.5 Comparison of LAN, WAN, WLAN, and MAN
+
+| Feature | LAN | WAN | WLAN | MAN |
+|---|---|---|---|---|
+| Full form | Local Area Network | Wide Area Network | Wireless Local Area Network | Metropolitan Area Network |
+| Coverage | Small geographical area | Large geographical area | Small wireless coverage area | City or large campus |
+| Connection | Commonly wired | Wired or wireless infrastructure | Wireless | Wired or wireless |
+| Example | Office network | Bank connecting branches | University Wi-Fi | City-wide government network |
+| Main purpose | Local communication | Connecting separate networks | Wireless local connectivity | Connecting sites within a city |
 
 **Important:**
 
 LAN and WLAN describe network scope and connectivity.
 
 WLAN is essentially a wireless form of local networking. A LAN can contain both wired and wireless devices.
+
+MAN sits between LAN and WAN in size: it links multiple LANs across a metropolitan area but does not span countries the way a WAN does.
 
 ---
 
@@ -1390,6 +1415,8 @@ The following Linux commands are useful for basic network investigation.
 | `ip route` | Display the IP routing table |
 | `ping <destination>` | Test basic network reachability using ICMP |
 | `hostname` | Display the system hostname |
+| `nmcli device status` | Show NetworkManager devices and their connection state |
+| `nmcli connection show` | List NetworkManager connection profiles |
 | `ss -tuln` | Display listening TCP and UDP sockets |
 
 Examples:
@@ -1430,6 +1457,24 @@ Display listening network sockets:
 ss -tuln
 ```
 
+Display the system hostname:
+
+```bash
+hostname
+```
+
+Show network devices managed by NetworkManager:
+
+```bash
+nmcli device status
+```
+
+List NetworkManager connection profiles:
+
+```bash
+nmcli connection show
+```
+
 **Important:**
 
 A successful ping indicates that ICMP communication succeeded at the time of the test.
@@ -1443,7 +1488,7 @@ A failed ping does not necessarily mean that a device is unreachable. ICMP traff
 After completing this topic, the following concepts should be understood:
 
 1. A computer network connects devices and allows them to communicate.
-2. LAN, WAN, and WLAN describe different types of network connectivity and coverage.
+2. LAN, WAN, WLAN, and MAN describe different types of network connectivity and coverage.
 3. Client-server architecture uses clients to request services from servers.
 4. Peer-to-peer architecture allows devices to communicate and share resources directly.
 5. Network topology describes the physical or logical arrangement of network devices.
@@ -1460,7 +1505,43 @@ After completing this topic, the following concepts should be understood:
 
 ---
 
-## 15. Self-Check Questions
+## 15. Assessment – Key Differences
+
+### Router and switch
+
+A **switch** operates at Layer 2 (Data Link). It forwards Ethernet frames inside one LAN using MAC addresses and learns which device sits on which port.
+
+A **router** operates at Layer 3 (Network). It forwards IP packets between different networks (subnets), chooses paths using routing tables, and is the default gateway that lets a LAN reach other networks such as the Internet.
+
+In short: a switch connects devices *within* a network; a router connects *different* networks together.
+
+### IP address and MAC address
+
+A **MAC address** is a permanent 48-bit hardware identifier burned into a NIC. It is used for local delivery on the same link (same LAN segment) and is not routable across networks.
+
+An **IP address** is a logical address assigned by configuration or DHCP. It identifies a host across networks and is used by routers to deliver packets end-to-end. The same device can have different IP addresses on different networks, but its MAC address stays the same.
+
+In short: MAC = who you are on the local wire; IP = where you are on the network(s).
+
+### LAN and WAN
+
+A **LAN** (Local Area Network) covers a small area — a home, office, or campus — is usually privately managed, and uses fast local links (Ethernet/Wi-Fi).
+
+A **WAN** (Wide Area Network) covers a large area — cities or countries — connects multiple LANs, and often uses service-provider infrastructure with routers between sites.
+
+In short: LAN = local scale; WAN = wide scale linking many LANs.
+
+### Client and server
+
+A **client** requests a service or resource (browser, mail app, API consumer).
+
+A **server** provides that service and waits for incoming requests (web server, file server, DNS server).
+
+The relationship is asymmetric: the client initiates, the server responds. The same machine can act as both client and server depending on the application.
+
+---
+
+## 16. Self-Check Questions
 
 Try to answer these questions without looking at the notes.
 
@@ -1482,7 +1563,7 @@ Try to answer these questions without looking at the notes.
 
 ---
 
-## 16. What Comes Next?
+## 17. What Comes Next?
 
 This topic introduced the basic concepts of computer networking.
 
